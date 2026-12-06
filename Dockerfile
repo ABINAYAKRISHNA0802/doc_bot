@@ -15,11 +15,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # ── Application code copy ────────────────────────────────────────────────────
-COPY api/        ./api/
-COPY ingestion/  ./ingestion/
-COPY retrieval/  ./retrieval/
-COPY app/  ./app/
-COPY app.py  .
+COPY . .
 
 
 # ── Environment variables ────────────────────────────────────────────────────
