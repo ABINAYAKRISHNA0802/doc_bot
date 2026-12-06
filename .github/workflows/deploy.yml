@@ -28,8 +28,8 @@ jobs:
           context: .
           push: true
           tags: |
-            ${{ secrets.DOCKER_USERNAME }}/doc-bot-api:latest
-            ${{ secrets.DOCKER_USERNAME }}/doc-bot-api:${{ github.sha }}
+            abinayak0802/doc-bot-api:latest
+            abinayak0802/doc-bot-api:${{ github.sha }}
 
   deploy:
     name: Deploy to Render
