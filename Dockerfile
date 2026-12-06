@@ -29,12 +29,8 @@ ENV PYTHONDONTWRITEBYTECODE=1
 # ── Port expose ──────────────────────────────────────────────────────────────
 EXPOSE 8000
 
-# ── Health check ─────────────────────────────────────────────────────────────
-# 30s-க்கு ஒரு முறை / check பண்ணும் — unhealthy container detect பண்ண
-HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
-    CMD curl -f http://localhost:${PORT:-8000}/ || exit 1
 
 # ── Startup command ──────────────────────────────────────────────────────────
 # workers=1: in-memory index_store share ஆக — multiple workers use பண்ணாதீங்க
 # Production-ல் persistent index (FAISS.save_local) use பண்ணினால் workers அதிகப்படுத்தலாம்
-CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "${PORT-8000}", "--workers", "1"]
+CMD sh -c "uvicorn api.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1"
