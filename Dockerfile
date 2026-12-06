@@ -20,7 +20,7 @@ COPY ingestion/  ./ingestion/
 COPY retrieval/  ./retrieval/
 COPY app/  ./app/
 COPY app.py  .
-COPY main.py  .
+
 
 # ── Environment variables ────────────────────────────────────────────────────
 # HuggingFace symlinks warning suppress பண்றோம்
