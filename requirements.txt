@@ -1,23 +1,23 @@
 # Core LangChain
-langchain==0.3.25
-langchain-core==0.3.59
-langchain-text-splitters==0.3.8
-langchain-groq==0.3.2
-langchain_community==0.3.27
+langchain
+langchain-core
+langchain-text-splitters
+langchain-groq
+langchain_community
 # Pin langsmith to avoid zstandard build issue on Python 3.14
-langsmith==0.2.3
+langsmith
 
 scikit-learn
 numpy
 # Web scraping
-requests==2.32.3
-beautifulsoup4==4.12.3
+requests
+beautifulsoup4
 # App
-fastapi==0.115.6
-uvicorn[standard]==0.32.1
-pydantic==2.10.4
-python-multipart==0.0.19
-streamlit==1.41.1
-python-dotenv==1.0.1
+fastapi
+uvicorn
+pydantic
+python-multipart
+streamlit
+python-dotenv
 # PDF support
-pymupdf==1.25.5
+pymupdf
