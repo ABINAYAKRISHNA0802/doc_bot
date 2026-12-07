@@ -20,6 +20,10 @@ requests==2.32.3
 beautifulsoup4==4.12.3
 
 # App
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+pydantic==2.10.4
+python-multipart==0.0.19
 streamlit==1.41.1
 python-dotenv==1.0.1
 
