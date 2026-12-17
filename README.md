@@ -2,9 +2,7 @@
 
 A Retrieval-Augmented Generation (RAG) chatbot that loads any webpage, indexes its content, and answers questions grounded strictly in that page — with source citations and follow-up question support. Answers are provided in both **English and Tamil**.
 
-🚀 **Live Demo (UI):** [docbot-ukx6jblyu2bbzvkdkkivty.streamlit.app](https://docbot-ukx6jblyu2bbzvkdkkivty.streamlit.app)
-
-⚡ **API (FastAPI):** [doc-bot-1aum.onrender.com](https://doc-bot-1aum.onrender.com) | [Swagger Docs](https://doc-bot-1aum.onrender.com/docs)
+⚡ **Live API:** [doc-bot-1aum.onrender.com](https://doc-bot-1aum.onrender.com) | [Swagger Docs](https://doc-bot-1aum.onrender.com/docs)
 
 ---
 
