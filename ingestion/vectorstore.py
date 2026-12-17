@@ -6,17 +6,25 @@ warnings.filterwarnings("ignore", category=DeprecationWarning)
 
 from langchain_community.vectorstores import FAISS
 from langchain_core.documents import Document
-from langchain_community.embeddings import FastEmbedEmbeddings
 
 
 def build_index(chunks: list[Document]) -> FAISS:
     """
     Embeds document chunks and builds a FAISS vector index.
-    Uses FastEmbed (no torch, ~50MB) instead of sentence-transformers (~800MB).
-    Works within Render free tier 512MB RAM limit.
+    Embedding model is loaded on first call (lazy load) to save startup memory.
     """
     if not chunks:
         raise ValueError("No chunks provided — cannot build index.")
 
-    embeddings = FastEmbedEmbeddings(model_name="BAAI/bge-small-en-v1.5")
+    # Import here (not at module level) so model loads only when needed
+    try:
+        from langchain_huggingface import HuggingFaceEmbeddings
+    except ImportError:
+        from langchain_community.embeddings import HuggingFaceEmbeddings  # type: ignore
+
+    embeddings = HuggingFaceEmbeddings(
+        model_name="all-MiniLM-L6-v2",
+        model_kwargs={"device": "cpu"},
+        encode_kwargs={"normalize_embeddings": True},
+    )
     return FAISS.from_documents(chunks, embeddings)
